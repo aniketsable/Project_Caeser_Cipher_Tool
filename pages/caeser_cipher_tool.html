@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caesar Cipher Tool - Encrypt & Decrypt Text</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fcaesarcip8848back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen font-sans">
+    <!-- Header Section -->
+    <header class="bg-white shadow-soft border-b border-secondary-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-semibold text-text-primary">Caesar Cipher</h1>
+                        <p class="text-xs text-text-secondary">Cryptographic Tool</p>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="caesar_cipher_tool.html" class="text-primary font-medium hover:text-primary-700 transition-colors">Tool</a>
+                    <a href="javascript:void(0)" class="text-text-secondary hover:text-text-primary transition-colors">About</a>
+                    <a href="javascript:void(0)" class="text-text-secondary hover:text-text-primary transition-colors">Help</a>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-lg hover:bg-secondary-100 transition-colors">
+                    <svg class="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Hero Section -->
+        <section class="text-center mb-12">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-primary to-accent rounded-2xl mb-6">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                </svg>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-text-primary mb-4">Caesar Cipher Tool</h2>
+            <p class="text-lg text-text-secondary max-w-2xl mx-auto">
+                Encrypt and decrypt text messages using the classical Caesar cipher algorithm with customizable shift values and advanced options.
+            </p>
+        </section>
+
+        <!-- Cipher Tool Form -->
+        <section class="bg-white rounded-2xl shadow-elevated p-6 sm:p-8 mb-8">
+            <form id="cipherForm" class="space-y-8">
+                <!-- Text Input Section -->
+                <div class="space-y-4">
+                    <label for="textInput" class="block text-lg font-semibold text-text-primary">
+                        Input Text
+                        <span class="text-sm font-normal text-text-secondary ml-2">(Enter text to encrypt or decrypt)</span>
+                    </label>
+                    <div class="relative">
+                        <textarea id="textInput" name="textInput" rows="6" class="w-full px-4 py-3 border border-secondary-300 rounded-xl focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all duration-200 resize-none font-mono text-sm" placeholder="Enter your text here..." required></textarea>
+                        <div class="absolute bottom-3 right-3 text-xs text-text-secondary">
+                            <span id="charCount">0</span> characters
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control Panel -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Shift Value -->
+                    <div class="space-y-3">
+                        <label for="shiftValue" class="block text-sm font-semibold text-text-primary">
+                            Shift Value
+                        </label>
+                        <div class="relative">
+                            <input type="number" id="shiftValue" name="shiftValue" min="1" max="25" value="3" class="w-full px-4 py-3 border border-secondary-300 rounded-xl focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all duration-200 text-center font-mono" required />
+                            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                <svg class="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="text-xs text-text-secondary">Range: 1-25</p>
+                    </div>
+
+                    <!-- Modulo Value -->
+                    <div class="space-y-3">
+                        <label for="moduloValue" class="block text-sm font-semibold text-text-primary">
+                            Modulo Value
+                        </label>
+                        <div class="relative">
+                            <input type="number" id="moduloValue" name="moduloValue" min="1" value="26" class="w-full px-4 py-3 border border-secondary-300 rounded-xl focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all duration-200 text-center font-mono" required />
+                            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                <svg class="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="text-xs text-text-secondary">Default: 26 (English alphabet)</p>
+                    </div>
+
+                    <!-- Operation Selection -->
+                    <div class="space-y-3">
+                        <label class="block text-sm font-semibold text-text-primary">
+                            Operation
+                        </label>
+                        <div class="space-y-3">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="operation" value="encrypt" checked class="w-4 h-4 text-primary focus:ring-accent/20 border-secondary-300" />
+                                <span class="text-sm text-text-primary">Encrypt</span>
+                                <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                </svg>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="operation" value="decrypt" class="w-4 h-4 text-primary focus:ring-accent/20 border-secondary-300" />
+                                <span class="text-sm text-text-primary">Decrypt</span>
+                                <svg class="w-4 h-4 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/>
+                                </svg>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Options -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-secondary-200">
+                    <!-- Case Handling -->
+                    <div class="space-y-3">
+                        <label for="caseHandling" class="block text-sm font-semibold text-text-primary">
+                            Case Handling
+                        </label>
+                        <select id="caseHandling" name="caseHandling" class="w-full px-4 py-3 border border-secondary-300 rounded-xl focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all duration-200">
+                            <option value="maintain">Maintain Original Case</option>
+                            <option value="lowercase">Convert to Lowercase</option>
+                            <option value="uppercase">Convert to Uppercase</option>
+                        </select>
+                    </div>
+
+                    <!-- Foreign Character Handling -->
+                    <div class="space-y-3">
+                        <label class="block text-sm font-semibold text-text-primary">
+                            Non-Alphabetic Characters
+                        </label>
+                        <div class="space-y-3">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="foreignHandling" value="ignore" checked class="w-4 h-4 text-primary focus:ring-accent/20 border-secondary-300" />
+                                <span class="text-sm text-text-primary">Keep as-is</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="foreignHandling" value="remove" class="w-4 h-4 text-primary focus:ring-accent/20 border-secondary-300" />
+                                <span class="text-sm text-text-primary">Remove symbols</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="submit" class="flex-1 bg-primary hover:bg-primary-700 text-white font-semibold py-4 px-8 rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-elevated hover:shadow-floating">
+                        <span class="flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                            <span>Process Text</span>
+                        </span>
+                    </button>
+                    <button type="button" id="resetBtn" class="sm:w-auto bg-secondary-100 hover:bg-secondary-200 text-text-primary font-semibold py-4 px-8 rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]">
+                        <span class="flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            <span>Reset</span>
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Output Section -->
+        <section id="outputSection" class="bg-white rounded-2xl shadow-elevated p-6 sm:p-8 hidden">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-semibold text-text-primary">Result</h3>
+                <button id="copyBtn" class="flex items-center space-x-2 bg-accent hover:bg-accent-600 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                    <span>Copy</span>
+                </button>
+            </div>
+            
+            <div class="relative">
+                <textarea id="outputText" rows="6" readonly class="w-full px-4 py-3 border border-secondary-300 rounded-xl bg-secondary-50 font-mono text-sm resize-none" placeholder="Processed text will appear here..."></textarea>
+                <div class="absolute bottom-3 right-3 text-xs text-text-secondary">
+                    <span id="outputCharCount">0</span> characters
+                </div>
+            </div>
+
+            <!-- Processing Info -->
+            <div id="processingInfo" class="mt-4 p-4 bg-accent-50 rounded-xl border border-accent-200">
+                <div class="flex items-start space-x-3">
+                    <svg class="w-5 h-5 text-accent mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <div class="flex-1">
+                        <h4 class="text-sm font-semibold text-accent-700 mb-1">Processing Details</h4>
+                        <div class="text-sm text-accent-600 space-y-1">
+                            <p><span class="font-medium">Operation:</span> <span id="infoOperation">-</span></p>
+                            <p><span class="font-medium">Shift Value:</span> <span id="infoShift">-</span></p>
+                            <p><span class="font-medium">Characters Processed:</span> <span id="infoProcessed">-</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Educational Info -->
+        <section class="bg-gradient-to-br from-primary-50 to-accent-50 rounded-2xl p-6 sm:p-8 mt-8">
+            <div class="flex items-start space-x-4">
+                <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-lg font-semibold text-text-primary mb-3">About Caesar Cipher</h3>
+                    <p class="text-text-secondary mb-4">
+                        The Caesar cipher is one of the simplest and most widely known encryption techniques. It is a substitution cipher where each letter in the plaintext is shifted a certain number of places down or up the alphabet.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-white/60 rounded-lg p-4">
+                            <h4 class="font-semibold text-text-primary mb-2">How it works:</h4>
+                            <ul class="text-text-secondary space-y-1">
+                                <li>• Choose a shift value (1-25)</li>
+                                <li>• Move each letter by that amount</li>
+                                <li>• Wrap around at the end of alphabet</li>
+                                <li>• Non-letters remain unchanged</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/60 rounded-lg p-4">
+                            <h4 class="font-semibold text-text-primary mb-2">Example (Shift 3):</h4>
+                            <ul class="text-text-secondary space-y-1 font-mono text-xs">
+                                <li>• A → D, B → E, C → F</li>
+                                <li>• "HELLO" → "KHOOR"</li>
+                                <li>• X → A, Y → B, Z → C</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-900 text-white mt-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <span class="text-lg font-semibold">Caesar Cipher Tool</span>
+                </div>
+                <p class="text-secondary-400 mb-4">
+                    Educational cryptographic tool for learning classical encryption methods.
+                </p>
+                <p class="text-secondary-500 text-sm">
+                    © 2025 Caesar Cipher Tool. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // DOM Elements
+        const form = document.getElementById('cipherForm');
+        const textInput = document.getElementById('textInput');
+        const shiftValue = document.getElementById('shiftValue');
+        const moduloValue = document.getElementById('moduloValue');
+        const outputSection = document.getElementById('outputSection');
+        const outputText = document.getElementById('outputText');
+        const charCount = document.getElementById('charCount');
+        const outputCharCount = document.getElementById('outputCharCount');
+        const copyBtn = document.getElementById('copyBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        
+        // Info elements
+        const infoOperation = document.getElementById('infoOperation');
+        const infoShift = document.getElementById('infoShift');
+        const infoProcessed = document.getElementById('infoProcessed');
+
+        // Character count update
+        textInput.addEventListener('input', function() {
+            charCount.textContent = this.value.length;
+        });
+
+        // Caesar Cipher Functions
+        function caesarCipher(text, shift, modulo, isEncrypt, caseHandling, foreignHandling) {
+            let result = '';
+            let processedCount = 0;
+            
+            // Adjust shift for decryption
+            if (!isEncrypt) {
+                shift = modulo - (shift % modulo);
+            }
+            
+            for (let i = 0; i < text.length; i++) {
+                let char = text[i];
+                let originalChar = char;
+                
+                if (char.match(/[a-zA-Z]/)) {
+                    // Handle alphabetic characters
+                    let isUpperCase = char === char.toUpperCase();
+                    char = char.toLowerCase();
+                    
+                    // Apply Caesar shift
+                    let charCode = char.charCodeAt(0) - 97; // Convert to 0-25
+                    charCode = (charCode + shift) % modulo;
+                    char = String.fromCharCode(charCode + 97);
+                    
+                    // Apply case handling
+                    switch (caseHandling) {
+                        case 'maintain':
+                            char = isUpperCase ? char.toUpperCase() : char;
+                            break;
+                        case 'uppercase':
+                            char = char.toUpperCase();
+                            break;
+                        case 'lowercase':
+                            char = char.toLowerCase();
+                            break;
+                    }
+                    
+                    processedCount++;
+                } else {
+                    // Handle non-alphabetic characters
+                    if (foreignHandling === 'remove') {
+                        continue; // Skip this character
+                    }
+                    // Otherwise keep as-is (ignore option)
+                }
+                
+                result += char;
+            }
+            
+            return { result, processedCount };
+        }
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const text = textInput.value;
+            const shift = parseInt(shiftValue.value);
+            const modulo = parseInt(moduloValue.value);
+            const operation = document.querySelector('input[name="operation"]:checked').value;
+            const caseHandling = document.getElementById('caseHandling').value;
+            const foreignHandling = document.querySelector('input[name="foreignHandling"]:checked').value;
+            
+            if (!text.trim()) {
+                alert('Please enter some text to process.');
+                return;
+            }
+            
+            if (shift < 1 || shift > 25) {
+                alert('Shift value must be between 1 and 25.');
+                return;
+            }
+            
+            if (modulo < 1) {
+                alert('Modulo value must be at least 1.');
+                return;
+            }
+            
+            // Process the text
+            const isEncrypt = operation === 'encrypt';
+            const { result, processedCount } = caesarCipher(text, shift, modulo, isEncrypt, caseHandling, foreignHandling);
+            
+            // Display results
+            outputText.value = result;
+            outputCharCount.textContent = result.length;
+            
+            // Update processing info
+            infoOperation.textContent = operation.charAt(0).toUpperCase() + operation.slice(1);
+            infoShift.textContent = shift;
+            infoProcessed.textContent = processedCount;
+            
+            // Show output section with animation
+            outputSection.classList.remove('hidden');
+            outputSection.classList.add('fade-in');
+            
+            // Scroll to results
+            outputSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // Copy functionality
+        copyBtn.addEventListener('click', function() {
+            outputText.select();
+            outputText.setSelectionRange(0, 99999); // For mobile devices
+            
+            try {
+                document.execCommand('copy');
+                
+                // Visual feedback
+                const originalText = this.innerHTML;
+                this.innerHTML = `
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span>Copied!</span>
+                `;
+                this.classList.add('bg-success', 'hover:bg-success-600');
+                this.classList.remove('bg-accent', 'hover:bg-accent-600');
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.classList.remove('bg-success', 'hover:bg-success-600');
+                    this.classList.add('bg-accent', 'hover:bg-accent-600');
+                }, 2000);
+                
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+                alert('Failed to copy text. Please select and copy manually.');
+            }
+        });
+
+        // Reset functionality
+        resetBtn.addEventListener('click', function() {
+            form.reset();
+            outputSection.classList.add('hidden');
+            charCount.textContent = '0';
+            shiftValue.value = '3';
+            moduloValue.value = '26';
+            textInput.focus();
+        });
+
+        // Input validation
+        shiftValue.addEventListener('input', function() {
+            if (this.value < 1) this.value = 1;
+            if (this.value > 25) this.value = 25;
+        });
+
+        moduloValue.addEventListener('input', function() {
+            if (this.value < 1) this.value = 1;
+        });
+
+        // Initialize
+        textInput.focus();
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
